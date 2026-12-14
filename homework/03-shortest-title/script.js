@@ -12,3 +12,19 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function main() {
+    const re = await fetch( API + "/posts?_limit=10");
+    const post = await re.json();
+
+    const shortestTitle = post.reduce((sum ,t) => {
+    if(sum.title.length < t.title.length){
+        return sum;
+    }else{
+        return t;
+    }
+},post[0]);
+    console.log(shortestTitle.title);
+    console.log(shortestTitle.title.length);
+    
+}
+main();

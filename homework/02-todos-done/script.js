@@ -8,6 +8,16 @@
 // Expected result:
 // Done: 11 of 20
 
+// const { use } = require("react");
+
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function main() {
+    const re = await fetch( API + "/todos?userId=1");
+    const user = await re.json();
+    const todos = user.filter((to)=> to.completed === true);
+    console.log("Done: " + todos.length + " of  " + user.length);
+    
+}
+main();

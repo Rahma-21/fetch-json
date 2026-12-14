@@ -9,6 +9,8 @@
 // Expected result:
 // Author of post 1: Leanne Graham
 
+// const { use } = require("react");
+
 const API = "https://jsonplaceholder.typicode.com";
 
 async function getJson(url) {
@@ -22,3 +24,10 @@ async function getJson(url) {
 }
 
 // your code
+async function main() {
+  const [post , users] = await Promise.all([getJson( API + "/posts/1" ), getJson( API + "/users" )]);
+  const authorth = users.find((uID) => uID.id === post.userId);
+  console.log("Author of post ", post.id ,": ", authorth.name)
+
+}
+main()

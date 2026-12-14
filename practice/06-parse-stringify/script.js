@@ -16,3 +16,9 @@ const text = '{"name":"Aisha","skills":["HTML","CSS"]}';
 const task = { id: 5, title: "Buy milk", done: false };
 
 // your code
+const obj = JSON.parse(text);
+const js = JSON.stringify(task);
+
+console.log(obj.name, obj.skills.length);
+console.log(js);
+console.log(typeof(text));

@@ -19,3 +19,25 @@ function buildUrl(base, params) {
 }
 
 // your code
+async function main() {
+  const url = buildUrl(API + "/todos",{ userId: 2, completed: true, _limit: 3 });
+
+  const re = await fetch(url);
+  const todo = await re.json();
+  console.log(todo.length);
+  console.log(todo.every((t)=>t.completed === true));
+
+  
+
+}
+main()
+
+
+
+
+
+
+// const obj = {a:1 ,b:2 ,c:3}
+// console.log(Object.values(obj))
+// console.log(Object.keys(obj))
+// console.log(Object.entries(obj))

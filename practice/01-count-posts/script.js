@@ -11,3 +11,11 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+ async function main() {
+    const response = await fetch(API + "/posts" );
+    const post = await response.json();
+
+    console.log(post.length)
+ }
+
+ main()

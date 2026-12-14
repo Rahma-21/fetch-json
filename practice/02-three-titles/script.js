@@ -12,3 +12,13 @@
 const API = "https://jsonplaceholder.typicode.com";
 
 // your code
+async function main() {
+    const response = await fetch(API + "/posts?_limit=3");
+    const post = await response.json();
+    const titles = post.map((t) => t.title);
+    console.log(titles.length);
+
+    console.log(titles[1]);
+
+}
+main()
